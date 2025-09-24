@@ -1,0 +1,49 @@
+package com.example.userservice.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
+
+@Configuration
+public class Oath2Security {
+
+@Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity security) throws Exception {
+       security.cors().and()
+               .csrf().disable()
+               .authorizeHttpRequests(authorizeRequest ->{
+                   authorizeRequest.requestMatchers("/","error","Oauth2")
+                           .permitAll()
+                           .anyRequest().permitAll();
+               } );
+       return security.build();
+
+}
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:5173")); // Your React port
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true); // important for cookies/session
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
+    @Bean
+    public RestTemplate restTemplate(){
+    return new RestTemplate();
+    }
+
+
+
+}
