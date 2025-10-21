@@ -53,7 +53,7 @@ public class ErrorConstant {
         CLIENT_INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, UNEXPECTED_ERROR, "An unexpected error occurred. Please try again later"),
         SESSION_NOT_PRESENT(HttpStatus.BAD_REQUEST, UNEXPECTED_ERROR, "Request error: session not present"),
         SESSION_NOT_ACTIVE(HttpStatus.UNAUTHORIZED, UNEXPECTED_ERROR, "Authorization error: session is not in active state"),
-        USER_NOT_FOUND(HttpStatus.UNAUTHORIZED, UNEXPECTED_ERROR, "Request error: user not found");
+        USER_NOT_FOUND(HttpStatus.UNAUTHORIZED, UNEXPECTED_ERROR, "Request error: auth not found");
 
 
         private final HttpStatus httpStatus;

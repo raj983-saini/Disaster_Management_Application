@@ -1,5 +1,6 @@
 package com.example.userservice.manager.auth;
 
+import com.example.userservice.enums.user.UserRole;
 import com.example.shared_lib.expections.CustomException;
 import com.example.shared_lib.utils.StringUtils;
 import com.example.userservice.dtos.delete.IntentDeleteDto;
@@ -20,12 +21,9 @@ import com.example.userservice.service.auth.UserService;
 import com.example.userservice.service.token.UserTokenService;
 import com.example.userservice.utils.JwtUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.HashMap;
@@ -47,7 +45,8 @@ public class AuthManager {
     private final ProcessorFactory processorFactory;
     private final UserTokenService userTokenService;
 
-    public AuthManager(UserAuthService userAuthService, UserService userService, DeleteUserService deleteUserService, ProcessorFactory processorFactory, UserTokenService userTokenService) {
+    public AuthManager(UserAuthService userAuthService, UserService userService, DeleteUserService deleteUserService,
+            ProcessorFactory processorFactory, UserTokenService userTokenService) {
         this.userAuthService = userAuthService;
         this.userService = userService;
         this.deleteUserService = deleteUserService;
@@ -55,10 +54,7 @@ public class AuthManager {
         this.userTokenService = userTokenService;
     }
 
-
-
     public String getIntent(IntentDto intentDto) throws Exception {
-
         if (!nonNull(intentDto.getAuthProvider())) {
             intentDto.setAuthProvider(AuthProvider.LOCAL);
         }
@@ -71,19 +67,13 @@ public class AuthManager {
         userAuth.setPassword(intentDto.getPassword());
 
         log.info("User Auth Details  {}", userAuth.toString());
-//        userAuthService.saveAuth(userAuth);
 
-
-        if (intentDto.getAuthProvider().equals(AuthProvider.LOCAL)) {
             if (WHITELISTING.contains(intentDto.getIdentifier())) {
                 userAuth.setInternalToken("1234");
             } else {
                 String code = StringUtils.generateOTP();
                 log.info(" code   {}", code);
                 userAuth.setInternalToken(code);
-            }
-        } else {
-            userAuth.setInternalToken(2 + String.valueOf(userAuth.getId()));
         }
 
         if (intentDto.getIdentifier().matches("^91\\d{10}$")) {
@@ -95,8 +85,6 @@ public class AuthManager {
         }
         userAuth.setChannel(intentDto.getAuthProvider().name());
 
-//
-//        userAuthService.saveAuth(userAuth);
         log.info("User Auth Details  {}", userAuth.toString());
         AbstractProcessAuth processor = processorFactory.getProcessor(intentDto.getAuthProvider());
         return processor.getIntent(userAuth);
@@ -108,11 +96,17 @@ public class AuthManager {
         UserAuth userAuth = validateUserAuth(verifyOtpDto);
         User user = ensureUserExists(userAuth.getMobile());
         updateUserAuthStatus(userAuth, user);
+
         UserTokens userTokens = generateAndSaveTokens(user);
 
         response.put("status", userTokens.getStatus());
         response.put("token", userTokens.getAccessToken());
         response.put("refresh_token", userTokens.getRefreshToken());
+        response.put("role", user.getUserRole() != null ? user.getUserRole().name() : null);
+        response.put("is_verified", Boolean.TRUE.equals(user.getIsVerified()));
+        response.put("userId",user.getId());
+        response.put("verification_status",
+                user.getVerificationStatus() != null ? user.getVerificationStatus().name() : "NOT_SUBMITTED");
 
         return response;
     }
@@ -154,8 +148,7 @@ public class AuthManager {
         return user;
     }
 
-
-    public  UserTokens generateAndSaveTokens(User user) {
+    public UserTokens generateAndSaveTokens(User user) {
         String accessToken = JwtUtil.generateToken(user, 1000L * 60 * 60 * 24 * 30);
         String refreshToken = JwtUtil.generateRefreshToken(user, 1000L * 60 * 60 * 24 * 100);
 
@@ -172,15 +165,9 @@ public class AuthManager {
     }
 
     public User getUserById(Long userId) throws CustomException {
-        return userService.getUserByUserId(userId).orElseThrow(() ->
-                new CustomException(HttpStatus.UNAUTHORIZED, "User not found!"));
+        return userService.getUserByUserId(userId)
+                .orElseThrow(() -> new CustomException(HttpStatus.UNAUTHORIZED, "User not found!"));
     }
-
-    private void deactivateToken(UserTokens userTokens) {
-        userTokens.setStatus("INACTIVE");
-        userTokenService.saveToken(userTokens);
-    }
-
 
     public String getDeleteIntent(IntentDeleteDto intentDeleteDto, User user) throws Exception {
         if (nonNull(user)) {
@@ -264,14 +251,24 @@ public class AuthManager {
         User user = userService.getUserByMobileAndNotDeleted(mobile);
         return user != null;
     }
-    public String updateUser(UserCreateDto userDetails, Long id){
+
+    public String updateUser(UserCreateDto userDetails, Long id) {
         Optional<User> byId = userService.getUserByUserId(id);
         User user = byId.get();
         user.setEmail(userDetails.getEmail());
         user.setName(userDetails.getName());
+        user.setUserRole(userDetails.getRole());
         user.setDob(userDetails.getDob());
         user.setProfileUrl(userDetails.getProfileUrl());
         userService.saveUser(user);
-        return "user details update successfully";
+        return "auth details update successfully";
+    }
+    public String updateUserRole(UserRole userRole, Long id) {
+        Optional<User> byId = userService.getUserByUserId(id);
+        User user = byId.get();
+        user.setUserRole(userRole);
+        user.setIsVerified(true);
+        userService.saveUser(user);
+        return "auth role update successfully";
     }
 }

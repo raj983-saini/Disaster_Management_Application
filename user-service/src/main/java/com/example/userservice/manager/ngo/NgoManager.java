@@ -26,15 +26,11 @@ public class NgoManager {
         details.setIdProofFileUrl(dto.getIdProofFileUrl());
         details.setIdProofFrontFileUrl(dto.getIdProofFrontFileUrl());
         details.setIdProofBackFileUrl(dto.getIdProofBackFileUrl());
-        details.setStatus(LoginStatusEnum.PENDING.name());
-        ngoService.saveNgo(details);
 
         details.setNgoname(dto.getNgoname());
         details.setNgocertificate(dto.getNgocertificate());
         details.setNgocertificateNumber(dto.getNgocertificateNumber());
         details.setExperience(dto.getExperience());
-        details.setStatus(LoginStatusEnum.PENDING.name());
-        ngoService.saveNgo(details);
 
         details.setContactPersonName(dto.getContactPersonName());
         details.setContactEmail(dto.getContactEmail());
@@ -42,8 +38,8 @@ public class NgoManager {
 
         details.setAddress(dto.getAddress());
         details.setWebsite(dto.getWebsite());
+
         details.setStatus(LoginStatusEnum.PENDING.name());
-        ngoService.saveNgo(details);
 
         // Update completion tracking fields
         details.setIsIdProofUploaded(details.getIdProofFileUrl() != null || details.getIdProofFrontFileUrl() != null);
@@ -59,9 +55,9 @@ public class NgoManager {
         if (details.getIsAddressFilled()) complete += 25;
 
         details.setCompletionPercentage(complete);
-        details.setStatus(LoginStatusEnum.PENDING.name());
 
         return ngoService.saveNgo(details);
     }
+
 
 }

@@ -4,12 +4,9 @@ import com.example.shared_lib.expections.CustomException;
 import com.example.shared_lib.utils.StringUtils;
 import com.example.userservice.entity.user.User;
 import com.example.userservice.entity.user.UserAuth;
-import com.example.userservice.entity.user.UserTokens;
 import com.example.userservice.enums.auth.LoginStatusEnum;
 import com.example.userservice.service.auth.UserAuthService;
 import com.example.userservice.service.auth.UserService;
-import com.example.userservice.service.token.UserTokenService;
-import com.example.userservice.utils.JwtUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
@@ -19,7 +16,6 @@ import org.springframework.web.client.RestTemplate;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -99,7 +95,7 @@ public class GoogleManager {
             authManager.generateAndSaveTokens(user);
 
 
-                return "user has been logged in successfully";
+                return "auth has been logged in successfully";
             } else {
 
             return "somewent  can't login with google";

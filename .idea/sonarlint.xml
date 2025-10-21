@@ -3,7 +3,8 @@
   <component name="SonarLintProjectSettings">
     <option name="moduleMapping">
       <map>
-        <entry key="user-service" value="UserService" />
+        <entry key="DisasterManagement-service" value="UserService" />
+        <entry key="user-service" value="Disaster_Managment-service" />
       </map>
     </option>
   </component>

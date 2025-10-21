@@ -1,7 +1,6 @@
 package com.example.userservice.entity.user;
 
 import com.example.shared_lib.LongBasid;
-import com.example.userservice.enums.auth.LoginStatusEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -45,6 +44,17 @@ public class User extends LongBasid {
 
     @Column(name = "role")
     private Long role;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "user_role")
+    private com.example.userservice.enums.user.UserRole userRole;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "verification_status")
+    private com.example.userservice.enums.verification.VerificationStatus verificationStatus = com.example.userservice.enums.verification.VerificationStatus.NOT_SUBMITTED;
+
+    @Column(name = "is_verified")
+    private Boolean isVerified = false;
 
     @Column(name = "is_blacklisted")
     private Boolean isBlacklisted = false;

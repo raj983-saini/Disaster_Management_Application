@@ -1,6 +1,5 @@
 package com.example.userservice.handle;
 
-import com.example.shared_lib.dtos.ProviderResponseDto;
 import com.example.shared_lib.expections.CustomException;
 import com.example.userservice.entity.user.UserAuth;
 import com.example.userservice.service.auth.UserAuthService;
@@ -9,9 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Service
 @Slf4j
@@ -26,7 +22,7 @@ public class EmailHandle {
 
     public String sendEmail(UserAuth userAuth) throws CustomException {
 //        Long checkUserAuth = userAuthService.getCountByMobile(userAuth.getMobile());
-//        log.info("check user auth count: {}", checkUserAuth);
+//        log.info("check auth auth count: {}", checkUserAuth);
 //        if(checkUserAuth >= 10L){
 //            throw new CustomException(HttpStatus.BAD_REQUEST, "Too Many Requests!");
 //        }

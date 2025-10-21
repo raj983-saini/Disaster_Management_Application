@@ -1,0 +1,632 @@
+{
+  "disaster_management_complete_api_payloads": {
+    "info": {
+      "description": "Complete Postman payloads for every API endpoint in the Disaster Management System",
+      "base_url": "http://localhost:5000",
+      "authentication": "Bearer Token required for protected endpoints"
+    },
+    
+    "authentication_endpoints": {
+      "1_get_google_oauth_url": {
+        "method": "GET",
+        "endpoint": "/api/auth/google-url",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get Google OAuth URL for social login",
+        "expected_response": {
+          "url": "https://accounts.google.com/oauth/authorize?..."
+        }
+      },
+      
+      "2_google_oauth_callback": {
+        "method": "POST",
+        "endpoint": "/api/auth/google/callback",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "code": "4/0AX4XfWjK8QZ9X7Y6V5U4T3S2R1Q0P9O8N7M6L5K4J3I2H1G0F",
+          "state": "random_state_string_12345"
+        },
+        "description": "Handle Google OAuth callback with authorization code"
+      },
+      
+      "3_create_user_intent_email": {
+        "method": "POST",
+        "endpoint": "/api/auth/create",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "identifier": "john.doe@example.com",
+          "authProvider": "EMAIL"
+        },
+        "description": "Create user intent with email for OTP verification"
+      },
+      
+      "4_create_user_intent_sms": {
+        "method": "POST",
+        "endpoint": "/api/auth/create",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "identifier": "919876543210",
+          "authProvider": "SMS"
+        },
+        "description": "Create user intent with mobile for SMS OTP"
+      },
+      
+      "5_create_user_intent_with_password": {
+        "method": "POST",
+        "endpoint": "/api/auth/create",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "identifier": "jane.smith@example.com",
+          "password": "SecurePassword123!",
+          "authProvider": "EMAIL",
+          "fullName": "Jane Smith",
+          "profilePicture": "https://example.com/profiles/jane.jpg"
+        },
+        "description": "Create user intent with optional password and profile info"
+      },
+      
+      "6_verify_otp_new_user_victim": {
+        "method": "POST",
+        "endpoint": "/api/auth/verify-otp",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "code": "{{intent_code}}",
+          "otp": "1234"
+        },
+        "description": "Verify OTP for new user (4-digit OTP as per validation)"
+      },
+      
+      "7_verify_otp_existing_user": {
+        "method": "POST",
+        "endpoint": "/api/auth/verify-otp",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "code": "{{intent_code}}",
+          "otp": "5678"
+        },
+        "description": "Verify OTP for existing user login"
+      },
+      
+      "8_get_user_profile": {
+        "method": "GET",
+        "endpoint": "/api/auth/profile",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get current user profile (requires authentication)"
+      },
+      
+      "9_update_user_profile": {
+        "method": "PUT",
+        "endpoint": "/api/auth/update",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "userId": 1,
+          "email": "john.updated@example.com",
+          "mobile": "919876543210",
+          "name": "John Updated Doe",
+          "role": "VICTIM",
+          "dob": "1990-01-15",
+          "profileUrl": "https://example.com/profiles/john_updated.jpg"
+        },
+        "description": "Update user profile information"
+      },
+      
+      "10_update_user_role": {
+        "method": "PUT",
+        "endpoint": "/api/auth/update-role?role=NGO&userId=1",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Update user role (VICTIM, VOLUNTEER, NGO, ADMIN)"
+      }
+    },
+    
+    "ngo_verification_endpoints": {
+      "1_get_ngo_verification_requirements": {
+        "method": "GET",
+        "endpoint": "/api/ngo/verification/requirements",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get NGO verification requirements and guidelines"
+      },
+      
+      "2_submit_ngo_verification_complete": {
+        "method": "POST",
+        "endpoint": "/api/ngo/verification/submit",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "ngoName": "Help India Foundation",
+          "registrationNumber": "NGO/REG/2020/001234",
+          "panNumber": "ABCDE1234F",
+          "panDocumentUrl": "https://storage.example.com/documents/pan_card.pdf",
+          "registrationCertificateUrl": "https://storage.example.com/documents/ngo_certificate.pdf",
+          "certificate12aUrl": "https://storage.example.com/documents/12a_certificate.pdf",
+          "certificate80gUrl": "https://storage.example.com/documents/80g_certificate.pdf",
+          "fcraCertificateUrl": "https://storage.example.com/documents/fcra_certificate.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/address_proof.pdf",
+          "authorizedPersonName": "Jane Smith",
+          "authorizedPersonIdUrl": "https://storage.example.com/documents/authorized_person_id.pdf",
+          "contactEmail": "contact@helpindia.org",
+          "contactPhone": "919876543210",
+          "websiteUrl": "https://www.helpindia.org",
+          "establishmentYear": 2020,
+          "areasOfWork": "Disaster Relief, Education, Healthcare, Women Empowerment",
+          "previousDisasterExperience": "We have provided relief during floods in Kerala (2018), Cyclone Fani in Odisha (2019), and COVID-19 pandemic response across multiple states."
+        },
+        "description": "Submit complete NGO verification with all documents"
+      },
+      
+      "3_submit_ngo_verification_minimal": {
+        "method": "POST",
+        "endpoint": "/api/ngo/verification/submit",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "ngoName": "Rural Development Society",
+          "registrationNumber": "NGO/REG/2021/005678",
+          "panNumber": "FGHIJ5678K",
+          "panDocumentUrl": "https://storage.example.com/documents/rds_pan.pdf",
+          "registrationCertificateUrl": "https://storage.example.com/documents/rds_certificate.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/rds_address.pdf",
+          "authorizedPersonName": "Rajesh Kumar",
+          "authorizedPersonIdUrl": "https://storage.example.com/documents/rajesh_id.pdf",
+          "contactEmail": "info@ruraldevelopment.org",
+          "contactPhone": "918765432109",
+          "establishmentYear": 2021,
+          "areasOfWork": "Rural Development, Agriculture, Water Conservation"
+        },
+        "description": "Submit minimal NGO verification with required fields only"
+      },
+      
+      "4_get_ngo_verification_status": {
+        "method": "GET",
+        "endpoint": "/api/ngo/verification/status",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get current NGO verification status"
+      }
+    },
+    
+    "volunteer_verification_endpoints": {
+      "1_get_volunteer_verification_requirements": {
+        "method": "GET",
+        "endpoint": "/api/volunteer/verification/requirements",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get volunteer verification requirements and guidelines"
+      },
+      
+      "2_submit_volunteer_verification_complete": {
+        "method": "POST",
+        "endpoint": "/api/volunteer/verification/submit",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fullName": "Alex Johnson",
+          "dateOfBirth": "1995-03-20",
+          "gender": "MALE",
+          "panNumber": "KLMNO9012P",
+          "aadhaarNumber": "123456789012",
+          "idProofType": "PAN",
+          "idProofUrl": "https://storage.example.com/documents/volunteer_pan.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/volunteer_address.pdf",
+          "photoUrl": "https://storage.example.com/documents/volunteer_photo.jpg",
+          "emergencyContactName": "Sarah Johnson",
+          "emergencyContactPhone": "919876543211",
+          "emergencyContactRelation": "Sister",
+          "occupation": "Software Engineer",
+          "skills": "[\"First Aid\", \"Communication\", \"Technical Support\", \"Coordination\"]",
+          "previousVolunteerExperience": "Volunteered with Red Cross for 2 years, participated in flood relief operations in Mumbai (2021), helped in COVID-19 vaccination drives.",
+          "disasterResponseTraining": true,
+          "trainingCertificatesUrl": "https://storage.example.com/documents/training_certificates.pdf",
+          "availabilityHours": "{\"weekdays\": \"6PM-10PM\", \"weekends\": \"9AM-6PM\", \"emergency\": \"24/7\"}",
+          "preferredDisasterTypes": "[\"Flood\", \"Earthquake\", \"Cyclone\", \"Fire\"]",
+          "transportationAvailable": true,
+          "willingToTravelDistance": 50
+        },
+        "description": "Submit complete volunteer verification with all details"
+      },
+      
+      "3_submit_volunteer_verification_student": {
+        "method": "POST",
+        "endpoint": "/api/volunteer/verification/submit",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fullName": "Priya Sharma",
+          "dateOfBirth": "2001-07-15",
+          "gender": "FEMALE",
+          "aadhaarNumber": "987654321098",
+          "idProofType": "AADHAAR",
+          "idProofUrl": "https://storage.example.com/documents/priya_aadhaar.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/priya_address.pdf",
+          "photoUrl": "https://storage.example.com/documents/priya_photo.jpg",
+          "emergencyContactName": "Ramesh Sharma",
+          "emergencyContactPhone": "918765432108",
+          "emergencyContactRelation": "Father",
+          "occupation": "Student",
+          "skills": "[\"Communication\", \"Social Media\", \"Data Entry\", \"Translation\"]",
+          "previousVolunteerExperience": "Participated in college NSS activities, helped in local community awareness programs.",
+          "disasterResponseTraining": false,
+          "availabilityHours": "{\"weekdays\": \"4PM-8PM\", \"weekends\": \"10AM-4PM\"}",
+          "preferredDisasterTypes": "[\"Flood\", \"Cyclone\"]",
+          "transportationAvailable": false,
+          "willingToTravelDistance": 20
+        },
+        "description": "Submit student volunteer verification with basic experience"
+      },
+      
+      "4_submit_volunteer_verification_professional": {
+        "method": "POST",
+        "endpoint": "/api/volunteer/verification/submit",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fullName": "Dr. Amit Verma",
+          "dateOfBirth": "1985-12-10",
+          "gender": "MALE",
+          "panNumber": "PQRST3456U",
+          "idProofType": "PAN",
+          "idProofUrl": "https://storage.example.com/documents/amit_pan.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/amit_address.pdf",
+          "photoUrl": "https://storage.example.com/documents/amit_photo.jpg",
+          "emergencyContactName": "Sunita Verma",
+          "emergencyContactPhone": "919123456789",
+          "emergencyContactRelation": "Spouse",
+          "occupation": "Medical Doctor",
+          "skills": "[\"Medical Aid\", \"Emergency Response\", \"Team Leadership\", \"Crisis Management\"]",
+          "previousVolunteerExperience": "10 years of medical volunteer work, served in earthquake relief in Nepal (2015), COVID-19 frontline worker, disaster medical response trainer.",
+          "disasterResponseTraining": true,
+          "trainingCertificatesUrl": "https://storage.example.com/documents/medical_certificates.pdf",
+          "availabilityHours": "{\"weekdays\": \"After 6PM\", \"weekends\": \"Full day\", \"emergency\": \"Available 24/7\"}",
+          "preferredDisasterTypes": "[\"Earthquake\", \"Flood\", \"Medical Emergency\", \"Pandemic\"]",
+          "transportationAvailable": true,
+          "willingToTravelDistance": 200
+        },
+        "description": "Submit professional volunteer verification with extensive experience"
+      },
+      
+      "5_get_volunteer_verification_status": {
+        "method": "GET",
+        "endpoint": "/api/volunteer/verification/status",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": null,
+        "description": "Get current volunteer verification status"
+      }
+    },
+    
+    "ngo_management_endpoints": {
+      "1_save_ngo_details": {
+        "method": "POST",
+        "endpoint": "/api/ngo/save",
+        "headers": {
+          "Authorization": "Bearer {{access_token}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "idType": "PAN",
+          "idNumber": "ABCDE1234F",
+          "idProofFileUrl": "https://storage.example.com/documents/ngo_pan.pdf",
+          "idProofFrontFileUrl": "https://storage.example.com/documents/ngo_pan_front.pdf",
+          "idProofBackFileUrl": "https://storage.example.com/documents/ngo_pan_back.pdf",
+          "ngoname": "Disaster Relief Foundation",
+          "ngocertificate": "https://storage.example.com/documents/ngo_registration.pdf",
+          "ngocertificateNumber": "NGO/REG/2020/001234",
+          "experience": "5 years of disaster relief experience across multiple states",
+          "contactPersonName": "John Doe",
+          "contactEmail": "contact@disasterrelief.org",
+          "contactPhone": "919876543210",
+          "address": "123 Relief Street, Mumbai, Maharashtra 400001",
+          "website": "https://www.disasterrelief.org"
+        },
+        "description": "Save or update NGO details (Note: This endpoint exists but may not have proper mapping annotation)"
+      }
+    },
+    
+    "test_scenarios_and_edge_cases": {
+      "validation_error_tests": {
+        "1_invalid_pan_format": {
+          "method": "POST",
+          "endpoint": "/api/ngo/verification/submit",
+          "headers": {
+            "Authorization": "Bearer {{access_token}}",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "ngoName": "Test NGO",
+            "registrationNumber": "NGO/REG/2020/001234",
+            "panNumber": "INVALID_PAN",
+            "panDocumentUrl": "https://storage.example.com/documents/pan.pdf",
+            "registrationCertificateUrl": "https://storage.example.com/documents/cert.pdf",
+            "addressProofUrl": "https://storage.example.com/documents/address.pdf",
+            "authorizedPersonName": "Test Person",
+            "authorizedPersonIdUrl": "https://storage.example.com/documents/id.pdf",
+            "contactEmail": "test@example.com",
+            "contactPhone": "919876543210",
+            "establishmentYear": 2020,
+            "areasOfWork": "Testing"
+          },
+          "expected_error": "Invalid PAN number format",
+          "description": "Test invalid PAN format validation"
+        },
+        
+        "2_invalid_email_format": {
+          "method": "POST",
+          "endpoint": "/api/ngo/verification/submit",
+          "headers": {
+            "Authorization": "Bearer {{access_token}}",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "ngoName": "Test NGO",
+            "registrationNumber": "NGO/REG/2020/001234",
+            "panNumber": "ABCDE1234F",
+            "panDocumentUrl": "https://storage.example.com/documents/pan.pdf",
+            "registrationCertificateUrl": "https://storage.example.com/documents/cert.pdf",
+            "addressProofUrl": "https://storage.example.com/documents/address.pdf",
+            "authorizedPersonName": "Test Person",
+            "authorizedPersonIdUrl": "https://storage.example.com/documents/id.pdf",
+            "contactEmail": "invalid-email",
+            "contactPhone": "919876543210",
+            "establishmentYear": 2020,
+            "areasOfWork": "Testing"
+          },
+          "expected_error": "Please provide a valid email address",
+          "description": "Test invalid email format validation"
+        },
+        
+        "3_invalid_otp_format": {
+          "method": "POST",
+          "endpoint": "/api/auth/verify-otp",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "code": "VALID_CODE",
+            "otp": "12345"
+          },
+          "expected_error": "otp should be 4 digit",
+          "description": "Test invalid OTP length (should be 4 digits)"
+        },
+        
+        "4_non_numeric_otp": {
+          "method": "POST",
+          "endpoint": "/api/auth/verify-otp",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "code": "VALID_CODE",
+            "otp": "abcd"
+          },
+          "expected_error": "Otp must be numeric",
+          "description": "Test non-numeric OTP validation"
+        },
+        
+        "5_missing_required_fields": {
+          "method": "POST",
+          "endpoint": "/api/auth/create",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "authProvider": "EMAIL"
+          },
+          "expected_error": "Mobile number or email is required.",
+          "description": "Test missing identifier field validation"
+        },
+        
+        "6_invalid_url_format": {
+          "method": "POST",
+          "endpoint": "/api/volunteer/verification/submit",
+          "headers": {
+            "Authorization": "Bearer {{access_token}}",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "fullName": "Test Volunteer",
+            "dateOfBirth": "1990-01-01",
+            "gender": "MALE",
+            "idProofType": "PAN",
+            "idProofUrl": "invalid-url",
+            "addressProofUrl": "https://storage.example.com/address.pdf",
+            "photoUrl": "https://storage.example.com/photo.jpg",
+            "emergencyContactName": "Emergency Contact",
+            "emergencyContactPhone": "919876543210",
+            "emergencyContactRelation": "Friend"
+          },
+          "expected_error": "ID proof must be a valid URL",
+          "description": "Test invalid URL format validation"
+        }
+      },
+      
+      "complete_user_journeys": {
+        "victim_registration_flow": {
+          "description": "Complete flow for disaster victim registration",
+          "steps": [
+            {
+              "step": 1,
+              "name": "Create Intent",
+              "method": "POST",
+              "endpoint": "/api/auth/create",
+              "body": {
+                "identifier": "victim@example.com",
+                "authProvider": "EMAIL"
+              }
+            },
+            {
+              "step": 2,
+              "name": "Verify OTP",
+              "method": "POST",
+              "endpoint": "/api/auth/verify-otp",
+              "body": {
+                "code": "{{intent_code}}",
+                "otp": "1234"
+              }
+            },
+            {
+              "step": 3,
+              "name": "Get Profile",
+              "method": "GET",
+              "endpoint": "/api/auth/profile",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              }
+            },
+            {
+              "step": 4,
+              "name": "Update Profile",
+              "method": "PUT",
+              "endpoint": "/api/auth/update",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              },
+              "body": {
+                "userId": "{{user_id}}",
+                "name": "Disaster Victim",
+                "role": "VICTIM"
+              }
+            }
+          ]
+        },
+        
+        "ngo_complete_verification_flow": {
+          "description": "Complete NGO registration and verification flow",
+          "steps": [
+            {
+              "step": 1,
+              "name": "Create NGO Intent",
+              "method": "POST",
+              "endpoint": "/api/auth/create",
+              "body": {
+                "identifier": "admin@helpngo.org",
+                "authProvider": "EMAIL"
+              }
+            },
+            {
+              "step": 2,
+              "name": "Verify OTP",
+              "method": "POST",
+              "endpoint": "/api/auth/verify-otp",
+              "body": {
+                "code": "{{intent_code}}",
+                "otp": "1234"
+              }
+            },
+            {
+              "step": 3,
+              "name": "Update Role to NGO",
+              "method": "PUT",
+              "endpoint": "/api/auth/update-role?role=NGO&userId={{user_id}}",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              }
+            },
+            {
+              "step": 4,
+              "name": "Get Verification Requirements",
+              "method": "GET",
+              "endpoint": "/api/ngo/verification/requirements",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              }
+            },
+            {
+              "step": 5,
+              "name": "Submit Verification",
+              "method": "POST",
+              "endpoint": "/api/ngo/verification/submit",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              },
+              "body": {
+                "ngoName": "Help NGO Foundation",
+                "registrationNumber": "NGO/REG/2020/001234",
+                "panNumber": "ABCDE1234F",
+                "panDocumentUrl": "https://storage.example.com/documents/pan.pdf",
+                "registrationCertificateUrl": "https://storage.example.com/documents/cert.pdf",
+                "addressProofUrl": "https://storage.example.com/documents/address.pdf",
+                "authorizedPersonName": "NGO Admin",
+                "authorizedPersonIdUrl": "https://storage.example.com/documents/admin_id.pdf",
+                "contactEmail": "admin@helpngo.org",
+                "contactPhone": "919876543210",
+                "establishmentYear": 2020,
+                "areasOfWork": "Disaster Relief, Education"
+              }
+            },
+            {
+              "step": 6,
+              "name": "Check Verification Status",
+              "method": "GET",
+              "endpoint": "/api/ngo/verification/status",
+              "headers": {
+                "Authorization": "Bearer {{access_token}}"
+              }
+            }
+          ]
+        }
+      }
+    },
+    
+    "postman_environment_variables": {
+      "required_variables": {
+        "base_url": "http://localhost:5000",
+        "intent_code": "Will be auto-extracted from create intent response",
+        "access_token": "Will be auto-extracted from verify OTP response",
+        "refresh_token": "Will be auto-extracted from verify OTP response",
+        "user_id": "Will be auto-extracted from profile response"
+      },
+      
+      "auto_extraction_scripts": {
+        "for_create_intent": "pm.environment.set('intent_code', pm.response.json().data.code);",
+        "for_verify_otp": "const response = pm.response.json(); pm.environment.set('access_token', response.data.token); pm.environment.set('user_id', response.data.userId);",
+        "for_profile": "pm.environment.set('user_id', pm.response.json().data.id);"
+      }
+    }
+  }
+}
