@@ -7,11 +7,12 @@ import com.example.userservice.entity.user.User;
 import com.example.userservice.manager.verification.NgoVerificationManager;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/v1/ngo/verification")
+@RequestMapping("/api/ngo/verification")
 @Slf4j
 public class NgoVerificationController {
     
@@ -52,8 +53,10 @@ public class NgoVerificationController {
     }
     
     @GetMapping("/requirements")
+    @Cacheable(value = "verification-requirements", key = "'ngo-requirements'")
     public ResponseEntity<ApiResponseDto> getVerificationRequirements() {
         try {
+            log.debug("Building NGO verification requirements (not cached)");
             var requirements = buildVerificationRequirements();
             return ResponseEntity.ok(ApiResponseDto.success(requirements));
         } catch (Exception e) {

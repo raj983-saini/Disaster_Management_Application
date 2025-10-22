@@ -1,0 +1,295 @@
+{
+  "disaster_management_dummy_payloads": {
+    "authentication": {
+      "1_create_user_intent_email": {
+        "endpoint": "POST /api/auth/create",
+        "payload": {
+          "identifier": "john.doe@example.com",
+          "authProvider": "EMAIL"
+        },
+        "description": "Create user intent with email for OTP verification"
+      },
+      "2_create_user_intent_sms": {
+        "endpoint": "POST /api/auth/create", 
+        "payload": {
+          "identifier": "919876543210",
+          "authProvider": "SMS"
+        },
+        "description": "Create user intent with mobile number for SMS OTP"
+      },
+      "3_verify_otp_new_user": {
+        "endpoint": "POST /api/auth/verify-otp",
+        "payload": {
+          "code": "ABC123XYZ789",
+          "otp": "123456",
+          "desiredRole": "VICTIM",
+          "name": "John Doe",
+          "email": "john.doe@example.com"
+        },
+        "description": "Verify OTP for new user registration"
+      },
+      "4_verify_otp_existing_user": {
+        "endpoint": "POST /api/auth/verify-otp",
+        "payload": {
+          "code": "DEF456UVW012",
+          "otp": "654321"
+        },
+        "description": "Verify OTP for existing user login"
+      },
+      "5_update_user_profile": {
+        "endpoint": "PUT /api/auth/update",
+        "payload": {
+          "userId": 1,
+          "email": "john.updated@example.com",
+          "name": "John Updated Doe",
+          "dob": "1990-01-15",
+          "profileUrl": "https://example.com/profiles/john_doe.jpg",
+          "role": 2
+        },
+        "description": "Update user profile information"
+      },
+      "6_update_user_role": {
+        "endpoint": "PUT /api/auth/update-role",
+        "query_params": {
+          "role": "NGO",
+          "userId": 1
+        },
+        "description": "Update user role to NGO"
+      }
+    },
+    "ngo_verification": {
+      "1_submit_ngo_verification_complete": {
+        "endpoint": "POST /api/ngo/verification/submit",
+        "payload": {
+          "ngoName": "Help India Foundation",
+          "registrationNumber": "NGO/REG/2020/001234",
+          "panNumber": "ABCDE1234F",
+          "panDocumentUrl": "https://storage.example.com/documents/pan_card.pdf",
+          "registrationCertificateUrl": "https://storage.example.com/documents/ngo_certificate.pdf",
+          "certificate12aUrl": "https://storage.example.com/documents/12a_certificate.pdf",
+          "certificate80gUrl": "https://storage.example.com/documents/80g_certificate.pdf",
+          "fcraCertificateUrl": "https://storage.example.com/documents/fcra_certificate.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/address_proof.pdf",
+          "authorizedPersonName": "Jane Smith",
+          "authorizedPersonIdUrl": "https://storage.example.com/documents/authorized_person_id.pdf",
+          "contactEmail": "contact@helpindia.org",
+          "contactPhone": "919876543210",
+          "websiteUrl": "https://www.helpindia.org",
+          "establishmentYear": 2020,
+          "areasOfWork": "Disaster Relief, Education, Healthcare, Women Empowerment",
+          "previousDisasterExperience": "We have provided relief during floods in Kerala (2018), Cyclone Fani in Odisha (2019), and COVID-19 pandemic response across multiple states. Our team has experience in emergency shelter setup, food distribution, medical aid, and rehabilitation programs."
+        },
+        "description": "Complete NGO verification submission with all documents"
+      },
+      "2_submit_ngo_verification_minimal": {
+        "endpoint": "POST /api/ngo/verification/submit",
+        "payload": {
+          "ngoName": "Rural Development Society",
+          "registrationNumber": "NGO/REG/2021/005678",
+          "panNumber": "FGHIJ5678K",
+          "panDocumentUrl": "https://storage.example.com/documents/rds_pan.pdf",
+          "registrationCertificateUrl": "https://storage.example.com/documents/rds_certificate.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/rds_address.pdf",
+          "authorizedPersonName": "Rajesh Kumar",
+          "authorizedPersonIdUrl": "https://storage.example.com/documents/rajesh_id.pdf",
+          "contactEmail": "info@ruraldevelopment.org",
+          "contactPhone": "918765432109",
+          "establishmentYear": 2021,
+          "areasOfWork": "Rural Development, Agriculture, Water Conservation"
+        },
+        "description": "Minimal NGO verification with required fields only"
+      }
+    },
+    "volunteer_verification": {
+      "1_submit_volunteer_verification_complete": {
+        "endpoint": "POST /api/volunteer/verification/submit",
+        "payload": {
+          "fullName": "Alex Johnson",
+          "dateOfBirth": "1995-03-20",
+          "gender": "Male",
+          "panNumber": "KLMNO9012P",
+          "aadhaarNumber": "123456789012",
+          "idProofType": "PAN",
+          "idProofUrl": "https://storage.example.com/documents/volunteer_pan.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/volunteer_address.pdf",
+          "photoUrl": "https://storage.example.com/documents/volunteer_photo.jpg",
+          "emergencyContactName": "Sarah Johnson",
+          "emergencyContactPhone": "919876543211",
+          "emergencyContactRelation": "Sister",
+          "occupation": "Software Engineer",
+          "skills": "[\"First Aid\", \"Communication\", \"Technical Support\", \"Coordination\"]",
+          "previousVolunteerExperience": "Volunteered with Red Cross for 2 years, participated in flood relief operations in Mumbai (2021), helped in COVID-19 vaccination drives.",
+          "disasterResponseTraining": true,
+          "trainingCertificatesUrl": "https://storage.example.com/documents/training_certificates.pdf",
+          "availabilityHours": "{\"weekdays\": \"6PM-10PM\", \"weekends\": \"9AM-6PM\", \"emergency\": \"24/7\"}",
+          "preferredDisasterTypes": "[\"Flood\", \"Earthquake\", \"Cyclone\", \"Fire\"]",
+          "transportationAvailable": true,
+          "willingToTravelDistance": 50
+        },
+        "description": "Complete volunteer verification with all details"
+      },
+      "2_submit_volunteer_verification_student": {
+        "endpoint": "POST /api/volunteer/verification/submit",
+        "payload": {
+          "fullName": "Priya Sharma",
+          "dateOfBirth": "2001-07-15",
+          "gender": "Female",
+          "aadhaarNumber": "987654321098",
+          "idProofType": "AADHAAR",
+          "idProofUrl": "https://storage.example.com/documents/priya_aadhaar.pdf",
+          "addressProofUrl": "https://storage.example.com/documents/priya_address.pdf",
+          "photoUrl": "https://storage.example.com/documents/priya_photo.jpg",
+          "emergencyContactName": "Ramesh Sharma",
+          "emergencyContactPhone": "918765432108",
+          "emergencyContactRelation": "Father",
+          "occupation": "Student",
+          "skills": "[\"Communication\", \"Social Media\", \"Data Entry\", \"Translation\"]",
+          "previousVolunteerExperience": "Participated in college NSS activities, helped in local community awareness programs.",
+          "disasterResponseTraining": false,
+          "availabilityHours": "{\"weekdays\": \"4PM-8PM\", \"weekends\": \"10AM-4PM\"}",
+          "preferredDisasterTypes": "[\"Flood\", \"Cyclone\"]",
+          "transportationAvailable": false,
+          "willingToTravelDistance": 20
+        },
+        "description": "Student volunteer verification with basic experience"
+      }
+    },
+    "google_oauth": {
+      "1_google_callback": {
+        "endpoint": "POST /api/auth/google/callback",
+        "payload": {
+          "code": "4/0AX4XfWjK8QZ9X7Y6V5U4T3S2R1Q0P9O8N7M6L5K4J3I2H1G0F",
+          "state": "random_state_string_12345"
+        },
+        "description": "Handle Google OAuth callback with authorization code"
+      }
+    },
+    "test_scenarios": {
+      "complete_user_journey_victim": {
+        "description": "Complete user journey for a disaster victim",
+        "steps": [
+          {
+            "step": 1,
+            "action": "Create intent with mobile",
+            "endpoint": "POST /api/auth/create",
+            "payload": {
+              "identifier": "919123456789",
+              "authProvider": "SMS"
+            }
+          },
+          {
+            "step": 2,
+            "action": "Verify OTP and register as victim",
+            "endpoint": "POST /api/auth/verify-otp",
+            "payload": {
+              "code": "{{intent_code}}",
+              "otp": "123456",
+              "desiredRole": "VICTIM",
+              "name": "Amit Patel",
+              "email": "amit.patel@example.com"
+            }
+          },
+          {
+            "step": 3,
+            "action": "Get user profile",
+            "endpoint": "GET /api/auth/profile",
+            "headers": {
+              "Authorization": "Bearer {{access_token}}"
+            }
+          }
+        ]
+      },
+      "complete_ngo_journey": {
+        "description": "Complete NGO registration and verification journey",
+        "steps": [
+          {
+            "step": 1,
+            "action": "Create intent with email",
+            "endpoint": "POST /api/auth/create",
+            "payload": {
+              "identifier": "admin@reliefngo.org",
+              "authProvider": "EMAIL"
+            }
+          },
+          {
+            "step": 2,
+            "action": "Verify OTP and register as NGO",
+            "endpoint": "POST /api/auth/verify-otp",
+            "payload": {
+              "code": "{{intent_code}}",
+              "otp": "654321",
+              "desiredRole": "NGO",
+              "name": "Relief NGO Admin",
+              "email": "admin@reliefngo.org"
+            }
+          },
+          {
+            "step": 3,
+            "action": "Get verification requirements",
+            "endpoint": "GET /api/ngo/verification/requirements",
+            "headers": {
+              "Authorization": "Bearer {{access_token}}"
+            }
+          },
+          {
+            "step": 4,
+            "action": "Submit NGO verification",
+            "endpoint": "POST /api/ngo/verification/submit",
+            "payload": {
+              "ngoName": "Relief and Rehabilitation NGO",
+              "registrationNumber": "NGO/REG/2019/009876",
+              "panNumber": "QRSTU6789V",
+              "panDocumentUrl": "https://storage.example.com/documents/relief_ngo_pan.pdf",
+              "registrationCertificateUrl": "https://storage.example.com/documents/relief_ngo_cert.pdf",
+              "addressProofUrl": "https://storage.example.com/documents/relief_ngo_address.pdf",
+              "authorizedPersonName": "Dr. Sunita Verma",
+              "authorizedPersonIdUrl": "https://storage.example.com/documents/sunita_id.pdf",
+              "contactEmail": "admin@reliefngo.org",
+              "contactPhone": "919988776655",
+              "websiteUrl": "https://www.reliefngo.org",
+              "establishmentYear": 2019,
+              "areasOfWork": "Emergency Relief, Medical Aid, Rehabilitation",
+              "previousDisasterExperience": "Provided immediate relief during Uttarakhand floods (2021), distributed food and medical supplies during COVID-19 lockdown, set up temporary shelters during cyclone Yaas in West Bengal."
+            },
+            "headers": {
+              "Authorization": "Bearer {{access_token}}"
+            }
+          },
+          {
+            "step": 5,
+            "action": "Check verification status",
+            "endpoint": "GET /api/ngo/verification/status",
+            "headers": {
+              "Authorization": "Bearer {{access_token}}"
+            }
+          }
+        ]
+      }
+    },
+    "error_test_cases": {
+      "invalid_otp": {
+        "endpoint": "POST /api/auth/verify-otp",
+        "payload": {
+          "code": "INVALID_CODE",
+          "otp": "000000"
+        },
+        "expected_error": "Invalid OTP or expired code"
+      },
+      "missing_required_fields": {
+        "endpoint": "POST /api/ngo/verification/submit",
+        "payload": {
+          "ngoName": "Incomplete NGO"
+        },
+        "expected_error": "Missing required fields"
+      },
+      "invalid_phone_format": {
+        "endpoint": "POST /api/auth/create",
+        "payload": {
+          "identifier": "invalid_phone",
+          "authProvider": "SMS"
+        },
+        "expected_error": "Invalid phone number format"
+      }
+    }
+  }
+}

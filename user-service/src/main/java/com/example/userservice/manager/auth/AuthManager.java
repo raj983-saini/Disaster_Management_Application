@@ -21,6 +21,8 @@ import com.example.userservice.service.auth.UserService;
 import com.example.userservice.service.token.UserTokenService;
 import com.example.userservice.utils.JwtUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -164,7 +166,9 @@ public class AuthManager {
         return userTokens;
     }
 
+    @Cacheable(value = "user-profiles", key = "#userId", unless = "#result == null")
     public User getUserById(Long userId) throws CustomException {
+        log.debug("Fetching user profile from database for userId: {}", userId);
         return userService.getUserByUserId(userId)
                 .orElseThrow(() -> new CustomException(HttpStatus.UNAUTHORIZED, "User not found!"));
     }
@@ -252,6 +256,7 @@ public class AuthManager {
         return user != null;
     }
 
+    @CacheEvict(value = {"user-profiles", "user-roles"}, key = "#id")
     public String updateUser(UserCreateDto userDetails, Long id) {
         Optional<User> byId = userService.getUserByUserId(id);
         User user = byId.get();
@@ -261,14 +266,18 @@ public class AuthManager {
         user.setDob(userDetails.getDob());
         user.setProfileUrl(userDetails.getProfileUrl());
         userService.saveUser(user);
+        log.debug("Evicted cache for user profile and roles for userId: {}", id);
         return "auth details update successfully";
     }
+    
+    @CacheEvict(value = {"user-profiles", "user-roles"}, key = "#id")
     public String updateUserRole(UserRole userRole, Long id) {
         Optional<User> byId = userService.getUserByUserId(id);
         User user = byId.get();
         user.setUserRole(userRole);
         user.setIsVerified(true);
         userService.saveUser(user);
+        log.debug("Evicted cache for user profile and roles for userId: {}", id);
         return "auth role update successfully";
     }
 }

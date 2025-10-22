@@ -7,11 +7,12 @@ import com.example.userservice.entity.user.User;
 import com.example.userservice.manager.verification.VolunteerVerificationManager;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/v1/volunteer/verification")
+@RequestMapping("/api/volunteer/verification")
 @Slf4j
 public class VolunteerVerificationController {
     
@@ -52,8 +53,10 @@ public class VolunteerVerificationController {
     }
     
     @GetMapping("/requirements")
+    @Cacheable(value = "verification-requirements", key = "'volunteer-requirements'")
     public ResponseEntity<ApiResponseDto> getVerificationRequirements() {
         try {
+            log.debug("Building volunteer verification requirements (not cached)");
             var requirements = buildVerificationRequirements();
             return ResponseEntity.ok(ApiResponseDto.success(requirements));
         } catch (Exception e) {
